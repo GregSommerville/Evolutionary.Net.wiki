@@ -1,11 +1,13 @@
 # EngineParameters
 
 
-A class containing configuration information for the genetic engine.
+A class containing configuration information for the genetic engine.  An object of this type is passed into the constructor of the engine.
+
+### Parameter Descriptions
 
 Parameter Name | Data Type | Description | Typical Value
 --- | --- | --- | --- 
-CrossoverRate | double | A number from 0 to 1 that indicates how often crossover should happen, compared to simply passing the unaltered selected parents into the next generation | 0.95
+CrossoverRate | double | A number from 0 to 1 that indicates how often crossover should happen.  If crossover doesn't happen, the parent candidates are simply passed unaltered into the next generation | 0.95, but it could be 1.0 if you're using elitism, which does roughly the same thing
 PopulationSize | int | The number of candidate solutions in a generation | depends on the problem, maybe 200 - 1000 
 IsLowerFitnessBetter | bool | Indicates if a lower fitness score is desired | depends on the problem 
 ElitismPercentageOfPopulation | int | A number from 0 to 100 that indicates what percentage of the population (sorted by fitness) should be passed unaltered into the next generation | 5 - 20 
