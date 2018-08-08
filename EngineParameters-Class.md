@@ -1,21 +1,17 @@
 # EngineParameters
 
-## Description
+
 A class containing configuration information for the genetic engine.
-| Parameter Name | Data Type | Description | Typical Value | 
-| --- | --- | --- | --- |
 
-| CrossoverRate | double | A number from 0 to 1 that indicates how often crossover should happen, compared to simply passing the unaltered selected parents into the next generation | 0.95 |
-| PopulationSize | int | The number of candidate solutions in a generation | depends on the problem, maybe 200 - 1000 |
-| IsLowerFitnessBetter | bool | Indicates if a lower fitness score is desired | depends on the problem |
-| ElitismPercentageOfPopulation | int | A number from 0 to 100 that indicates what percentage of the population (sorted by fitness) should be passed unaltered into the next generation | 5 - 20 |
-
-| MutationRate | double | Chance (from 0 to 1.0) that a candidate solution will be mutated, per generation | 0 - 0.2 |
-| TourneySize | int | Number of candidates to randomly select for reproduction, where the single best is used | 3 - 10, depends on population and how much you want to lean towards good candidates |
-
-| NoChangeGenerationCountForTermination | int | How many generations to process without an increase in average fitness, before terminating | 2 or 3 for quick tests, 10+ once you want the best solutions |
-
-| RandomTreeMinDepth | int | When creating a random expression tree for generation 0 or mutation, the minimum tree depth desired | 5 |
-
-| RandomTreeMaxDepth | int | When creating a random expression tree for generation 0 or mutation, the maximum tree depth desired | 10
+Parameter Name | Data Type | Description | Typical Value
+--- | --- | --- | --- 
+CrossoverRate | double | A number from 0 to 1 that indicates how often crossover should happen, compared to simply passing the unaltered selected parents into the next generation | 0.95
+PopulationSize | int | The number of candidate solutions in a generation | depends on the problem, maybe 200 - 1000 
+IsLowerFitnessBetter | bool | Indicates if a lower fitness score is desired | depends on the problem 
+ElitismPercentageOfPopulation | int | A number from 0 to 100 that indicates what percentage of the population (sorted by fitness) should be passed unaltered into the next generation | 5 - 20 
+MutationRate | double | Chance (from 0 to 1.0) that a candidate solution will be mutated, per generation | 0 - 0.2
+TourneySize | int | Number of candidates to randomly select for reproduction, where the single best is used | 3 - 10, depends on population and how much you want to lean towards good candidates
+NoChangeGenerationCountForTermination | int | How many generations to process without an increase in average fitness, before terminating | 2 or 3 for quick tests, 10+ once you want the best solutions
+RandomTreeMinDepth | int | When creating a random expression tree for generation 0 or mutation, the minimum tree depth desired | 5
+RandomTreeMaxDepth | int | When creating a random expression tree for generation 0 or mutation, the maximum tree depth desired | 10
 
