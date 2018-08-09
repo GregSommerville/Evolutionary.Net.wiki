@@ -135,14 +135,35 @@ private float EvaluateCandidate(CandidateSolution<bool, ProblemState> candidate)
     dealerHand.AddCard(new Card(dealerUpcardRank, "H"));    
     dealerHand.AddCard(deck.DealCard());
 
-    // at this point the game of Blackjack is simulated, and the playerChips is adjusted based on wins and losses
-    // …
+    // not all code for this function is shown here, but this is how we have the candidate solution
+    // decide what to do:
+    candidate.StateData.VotesForDoubleDown = 0;
+    candidate.StateData.VotesForHit = 0;
+    candidate.StateData.VotesForStand = 0;
+    candidate.Evaluate();   // throw away the result, because it's meaningless
 
+    // look at the votes to see what to do
+    string action = GetAction(candidate.StateData);
+
+    // at this point there is more simulation of the hand, including having the dealer draw
+    // this is not shown here for purposes of space - please see the actual example code for all details
     // and then return the final number of chips - obviously the bigger the better
     return playerChips;
 }
 ```
+You may have noticed the function `GetAction`.  It's a utility function that looks at the votes and decides on an action:
+```cs
+public static string GetAction(ProblemState stateData)
+{
+  int votesForStand = stateData.VotesForStand;
+  int votesForHit = stateData.VotesForHit;
+  int votesForDouble = stateData.VotesForDoubleDown;
 
+  if ((votesForHit > votesForStand) && (votesForHit > votesForDouble)) return "H";
+  if ((votesForDouble > votesForHit) && (votesForDouble > votesForStand)) return "D";
+  return "S";
+}
+```
 ## Resulting Strategy
 ![blackjack strategy program screenshot](https://github.com/GregSommerville/Evolutionary.Net/blob/master/images/blackjack_screenshot1.png)
 
