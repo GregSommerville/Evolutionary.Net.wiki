@@ -15,19 +15,19 @@ Due to the principle of *closure*, all nodes must be the same type, which in thi
 ## Problem State Data
 The problem state data will hold information about which cards the player holds, and contains counters for the possible votes for a decision:
 ```cs
-    class ProblemState
-    {
-        // Before evaluating a candidate, we load the state data with the current hand
-        public Hand PlayerHand{ get; set; }
+class ProblemState
+{
+  // Before evaluating a candidate, we load the state data with the current hand
+  public Hand PlayerHand{ get; set; }
 
-        // Each candidate expression tree will have stateful functions that indicate a strategy (stand, hit, etc.)  
-        // Since a given candidate could potentially have several of these in the tree, each time such a function 
-        // is executed, it's considered a vote for a strategy.  When the tree is completely evaluated, we examine the votes
-        // to determine the final strategy to use
-        public int VotesForHit { get; set; }
-        public int VotesForStand { get; set; }
-        public int VotesForDoubleDown { get; set; }
-    }
+  // Each candidate expression tree will have stateful functions that indicate a strategy (stand, hit, etc.)  
+  // Since a given candidate could potentially have several of these in the tree, each time such a function 
+  // is executed, it's considered a vote for a strategy.  When the tree is completely evaluated, we examine the votes
+  // to determine the final strategy to use
+  public int VotesForHit { get; set; }
+  public int VotesForStand { get; set; }
+  public int VotesForDoubleDown { get; set; }
+}
 ```
 
 ## Primitive Set
@@ -113,7 +113,35 @@ private  bool DoubleIf(bool value, ProblemState state)
 }
 ```
 These stateful functions take a single parameter, and if it's value is true, then a vote is logged.
-After processing via a call to `.FindBestSolution()`, the final result is used to populate the following result grid:
+After processing via a call to `.FindBestSolution()`, the final result is used to populate the result grid shown in the screenshot at the bottom of this webpage.
+
+## Fitness Evaluation
+Our fitness function plays 1000 random hands of Blackjack, following the strategy specified by the candidate.  It's quite lengthy, so here's a snippet of it:
+```cs
+private float EvaluateCandidate(CandidateSolution<bool, ProblemState> candidate)
+{
+  int playerChips = 0;
+
+  for (int handNum = 0; handNum < TestConditions.NumHandsToPlay; handNum++)
+  {
+    // for each hand, we generate a random deck.  Blackjack is often played with multiple decks to improve the house edge
+    MultiDeck deck = new MultiDeck(TestConditions.NumDecks);
+    Hand dealerHand = new Hand();
+    Hand playerHand = new Hand();
+    playerHand.AddCard(deck.DealCard());
+    playerHand.AddCard(deck.DealCard());
+
+    // always use the designated dealer upcard (of hearts)
+    dealerHand.AddCard(new Card(dealerUpcardRank, "H"));    
+    dealerHand.AddCard(deck.DealCard());
+
+    // at this point the game of Blackjack is simulated, and the playerChips is adjusted based on wins and losses
+    // …
+
+    // and then return the final number of chips - obviously the bigger the better
+    return playerChips;
+}
+```
 
 ## Resulting Strategy
 ![blackjack strategy program screenshot](https://github.com/GregSommerville/Evolutionary.Net/blob/master/images/blackjack_screenshot1.png)
