@@ -16,4 +16,6 @@ TourneySize | int | Number of candidates to randomly select for reproduction, wh
 NoChangeGenerationCountForTermination | int | How many generations to process without an increase in average fitness, before terminating | 2 or 3 for quick tests, 10+ once you want the best solutions | 12
 RandomTreeMinDepth | int | When creating a random expression tree for generation 0 or mutation, the minimum tree depth desired | 4 - 6 | 4
 RandomTreeMaxDepth | int | When creating a random expression tree for generation 0 or mutation, the maximum tree depth desired | 6 - 12 | 7
+MinGenerations | int | The minimum number of generations to process, unless terminated by user | 20 - 30 | 25
+MaxGenerations | int | The maximum number of generations to process, unless terminated by user | 50 - 100 | 75
 
