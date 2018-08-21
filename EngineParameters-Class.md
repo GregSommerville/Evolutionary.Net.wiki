@@ -13,7 +13,7 @@ Name | Data Type | Description | Typical Value | Default Value
 `TourneySize` | `int` | When `SelectionStyle` is `Tourney`, specifies the number of candidates to randomly select, using the best of those | 3 - 10, depends on population and how much you want to lean towards good candidates | 4
 `CrossoverRate` | `double` | A number from 0 to 1 that indicates how often crossover should happen.  If crossover doesn't happen, the parent candidates are simply passed unaltered into the next generation | 0.95, but it could be 1.0 if you're using elitism, which does roughly the same thing | 0.95
 `MutationRate` | `double` | Chance (from 0 to 1.0) that a candidate solution will be mutated, per generation | 0 - 0.2 | 0.01
-`ElitismPercentage` | `int` | A number from 0 to 100 that indicates what percentage of the population (sorted by fitness) should be passed unaltered into the next generation | 5 - 20 | 10
+`ElitismRate` | `double` | A number from 0 to 1.0 that indicates what percentage (expressed as a decimal) of the population (sorted by fitness) should be passed unaltered into the next generation | 0.05 - 0.20 | 0.10
 `RandomTreeMinDepth` | `int` | When creating a random expression tree for generation 0 or mutation, the minimum tree depth desired | 4 - 6 | 4
 `RandomTreeMaxDepth` | `int` | When creating a random expression tree for generation 0 or mutation, the maximum tree depth desired | 6 - 12 | 7
 `MinGenerations` | `int` | The minimum number of generations to process, unless terminated by user | 20 - 30 | 25
